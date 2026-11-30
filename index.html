@@ -273,7 +273,7 @@ function renderNow(){
   var b=c.b, net=b?KIND[b.k].net:false;
   var what=b?(b.k==="sleep"?"Сон":((b.k==="school"||b.k==="tutor"||b.k==="hw")?KIND[b.k].label+": ":"")+b.title+(b.who?" · "+b.who:"")):"Свободное время";
   var nxt=null; if(b){var d=c.d,j=d.blocks.indexOf(b);nxt=d.blocks[j+1]||null;}
-  el.innerHTML='<span class="pill today">Сейчас (МСК)</span><span><b></b></span>'+
+  el.innerHTML='<span class="pill today">Сейчас <span class="mono">'+(function(t){return t.getHours()+":"+pad(t.getMinutes());})(msk())+'</span> (МСК)</span><span><b></b></span>'+
     '<span class="pill '+(net?"on":"off")+'"><span class="dot"></span>'+(net?"Интернет нужен":"Без интернета")+'</span>'+
     (nxt&&nxt.k!=="sleep"?'<span class="msg">Дальше в <span class="mono">'+hm(nxt.s)+'</span>: </span>':'');
   el.querySelector("b").textContent=what+(b?" ("+hm(b.s)+"–"+hm(b.e)+")":"");
@@ -440,7 +440,7 @@ setInterval(function(){
     if(el){el.textContent=timerText();el.classList.toggle("end",left<=0);}
     if(left<=0&&!timer.beeped){timer.beeped=true;beep();}}
 },1000);
-setInterval(renderNow,60000);
+var lastMin=-1;setInterval(function(){var m=msk().getMinutes();if(m!==lastMin){lastMin=m;renderNow();}},1000);
 
 // ---------- хранилище (Firebase Firestore) ----------
 var writeQ={};

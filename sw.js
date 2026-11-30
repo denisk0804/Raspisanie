@@ -1,5 +1,5 @@
 // Сначала сеть, при её отсутствии — сохранённая копия страницы.
-const C="rasp-v1";
+const C="rasp-v2";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","config.js","manifest.webmanifest","icon-192.png"])).catch(()=>{}));});
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{
