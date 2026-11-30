@@ -5,4 +5,4 @@
 - Хостинг: GitHub Pages (ветка `main`, корень).
 - Данные: Firebase Firestore, проект `raspisanie-3e57e`. Расписание, отметки и фото лежат в `fam/<семейный код>/…` и в репозиторий не попадают.
 - Правила доступа к базе: `firestore.rules` (вставляются в консоли Firebase → Firestore → Rules).
-- Вход: ссылка вида `https://denisk0804.github.io/raspisanie/?k=<код>`; код запоминается на устройстве.
+- Вход: ссылка вида `https://denisk0804.github.io/Raspisanie/?k=<код>`; код запоминается на устройстве.
