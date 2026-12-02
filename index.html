@@ -583,9 +583,11 @@ function start(){
   fam=db.collection("fam").doc(code);
   view.innerHTML='<p class="msg">Загружаю расписание…</p>';
   var slow=setTimeout(function(){if(!WEEK.length)view.innerHTML='<p class="msg err">Расписание долго не загружается. Проверьте интернет.</p>';},12000);
-  fam.collection("cfg").doc("schedule").get().then(function(s){
+  fam.collection("cfg").get().then(function(q){
     clearTimeout(slow);
-    if(!s.exists){try{localStorage.removeItem("rasp-code");}catch(e){}askCode("Такого кода нет.");return;}
+    // Расписание хранится версиями: берём документ с самым большим номером v
+    var s=null;q.docs.forEach(function(d){var v=d.data();if(v&&Array.isArray(v.days)&&(!s||(v.v||0)>(s.data().v||0)))s=d;});
+    if(!s){try{localStorage.removeItem("rasp-code");}catch(e){}askCode("Такого кода нет.");return;}
     prepWeek(s.data().days);
     route();
     fam.collection("hw").onSnapshot(function(snap){
